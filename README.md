@@ -1,13 +1,13 @@
 # vectordb
 
-ベクトルを key、文章を value とする、簡単なベクトルDB。クエリのベクトルとすべての key の近さ（内積または cos 類似度）を計算し、近い順に k 件の文章を返す。
+A simple vector database that stores vectors as keys and texts as values. It computes the similarity (inner product or cosine similarity) between a query vector and every key, and returns the texts of the top-k most similar keys.
 
-## 必要なもの
+## Requirements
 
-- C++ コンパイラ
-- CMake（Mac では `brew install cmake`）
+- C++ compiler with C++20 support
+- CMake (on macOS: `brew install cmake`)
 
-## ビルド
+## Build
 
 ```bash
 git clone https://github.com/ssya23/vectordb.git
@@ -16,15 +16,15 @@ cmake -S . -B build
 cmake --build build
 ```
 
-## 実行
+## Run
 
 ```bash
 ./build/vectordb 100000 768 10
 ```
 
-引数は順に、件数、次元、k（返す件数）。
+The arguments are the number of vectors, the dimension, and k (the number of results to return).
 
-## テスト
+## Test
 
 ```bash
 ./build/vectordb_test
