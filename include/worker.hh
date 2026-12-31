@@ -11,7 +11,8 @@ enum class Status {
   ERROR_DIMENSION_MISMATCH,
 };
 
-struct Candidate {
+class Candidate {
+public:
   float score;
   std::size_t index;
 

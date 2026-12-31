@@ -23,19 +23,14 @@ Status Worker::search(const std::vector<float>& query, std::size_t k) {
   std::vector<float> q = query;
   if (db_.metric_ == Metric::COSINE) normalize(q);
 
-  std::size_t worst = 0;
+  // 全件の score を計算する
   for (std::size_t i = 0; i < db_.values_.size(); ++i) {
     float score = innerProduct(q.data(), &db_.keys_[i * db_.dim_], db_.dim_);
-    if (top_.size() < k)
-      top_.push_back({score, i});
-    else if (score > top_[worst].score)
-      top_[worst] = {score, i};
-    else
-      continue;
-    if (top_.size() == k)
-      worst = std::min_element(top_.begin(), top_.end()) - top_.begin();
+    top_.push_back({score, i});
   }
 
+  // score の高い順に並べ、上位 k 件だけを残す
   std::sort(top_.rbegin(), top_.rend());
+  if (top_.size() > k) top_.resize(k);
   return Status::OK;
 }
